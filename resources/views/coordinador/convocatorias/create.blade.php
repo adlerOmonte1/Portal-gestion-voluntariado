@@ -56,6 +56,6 @@
         </div>
 
         <button type="submit" class="btn">Guardar</button>
-        <a href="{{ route('coordinador.convocatorias.index') }}" class="ml-2 underline">Cancelar</a>
+        <a href="{{ route('coordinador.convocatorias.index') }}" class="ml-2 enlace">Cancelar</a>
     </form>
 </x-layouts::app>

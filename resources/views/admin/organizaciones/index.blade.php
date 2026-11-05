@@ -20,8 +20,8 @@
                 <td>{{ $org['correo'] }}</td>
                 <td>{{ $org['activo'] ? 'Activo' : 'Inactivo' }}</td>
                 <td>
-                    <a href="#" class="text-blue-600 underline">Editar</a>
-                    <a href="#" class="ml-2 text-red-600 underline">{{ $org['activo'] ? 'Desactivar' : 'Activar' }}</a>
+                    <a href="#" class="enlace">Editar</a>
+                    <a href="#" class="ml-2 enlace-rojo">{{ $org['activo'] ? 'Desactivar' : 'Activar' }}</a>
                 </td>
             </tr>
         @endforeach

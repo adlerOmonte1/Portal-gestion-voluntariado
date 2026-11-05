@@ -24,12 +24,12 @@
                 <td>{{ $conv['plazo'] }}</td>
                 <td>{{ ucfirst($conv['estado']) }}</td>
                 <td>
-                    <a href="#" class="text-blue-600 underline">Editar</a>
+                    <a href="#" class="enlace">Editar</a>
                     @if ($conv['estado'] == 'borrador')
-                        <a href="#" class="ml-2 text-green-600 underline">Publicar</a>
+                        <a href="#" class="ml-2 enlace">Publicar</a>
                     @endif
                     @if ($conv['estado'] == 'publicada')
-                        <a href="#" class="ml-2 text-red-600 underline">Cancelar</a>
+                        <a href="#" class="ml-2 enlace-rojo">Cancelar</a>
                     @endif
                 </td>
             </tr>

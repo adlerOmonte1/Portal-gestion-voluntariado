@@ -22,8 +22,8 @@
                 <td>{{ $coord['cargo'] }}</td>
                 <td>{{ $coord['activo'] ? 'Activo' : 'Inactivo' }}</td>
                 <td>
-                    <a href="#" class="text-blue-600 underline">Editar</a>
-                    <a href="#" class="ml-2 text-red-600 underline">{{ $coord['activo'] ? 'Desactivar' : 'Activar' }}</a>
+                    <a href="#" class="enlace">Editar</a>
+                    <a href="#" class="ml-2 enlace-rojo">{{ $coord['activo'] ? 'Desactivar' : 'Activar' }}</a>
                 </td>
             </tr>
         @endforeach

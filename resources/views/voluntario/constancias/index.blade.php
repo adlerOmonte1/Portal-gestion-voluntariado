@@ -15,7 +15,7 @@
                 <td>{{ $const['organizacion'] }}</td>
                 <td>{{ $const['fecha'] }}</td>
                 <td>{{ $const['horas'] }}</td>
-                <td><a href="#" class="text-blue-600 underline">Descargar</a></td>
+                <td><a href="#" class="enlace">Descargar</a></td>
             </tr>
         @endforeach
     </table>
