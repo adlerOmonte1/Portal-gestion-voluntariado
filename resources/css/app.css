@@ -23,17 +23,19 @@
     --color-zinc-900: #171717;
     --color-zinc-950: #0a0a0a;
 
-    --color-accent: var(--color-neutral-800);
-    --color-accent-content: var(--color-neutral-800);
-    --color-accent-foreground: var(--color-white);
-}
+    /* paleta del portal */
+    --color-primario: #2E7D32;
+    --color-primario-oscuro: #1B5E20;
+    --color-primario-claro: #E8F5E9;
+    --color-secundario: #1E3A5F;
+    --color-acento: #F59E0B;
+    --color-fondo: #F5F7F5;
+    --color-texto: #1F2937;
+    --color-peligro: #C62828;
 
-@layer theme {
-    .dark {
-        --color-accent: var(--color-white);
-        --color-accent-content: var(--color-white);
-        --color-accent-foreground: var(--color-neutral-800);
-    }
+    --color-accent: var(--color-primario);
+    --color-accent-content: var(--color-primario);
+    --color-accent-foreground: var(--color-white);
 }
 
 @layer base {
@@ -59,6 +61,58 @@ input:focus[data-flux-control],
 textarea:focus[data-flux-control],
 select:focus[data-flux-control] {
     @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+.campo {
+    @apply w-full rounded border border-zinc-300 bg-white px-3 py-2 text-sm focus:border-primario focus:outline-none;
+}
+
+.etiqueta {
+    @apply mb-1 block text-sm font-medium;
+}
+
+.error {
+    @apply mt-1 text-sm text-peligro;
+}
+
+.btn {
+    @apply inline-block cursor-pointer rounded bg-primario px-4 py-2 text-sm text-white hover:bg-primario-oscuro;
+}
+
+.btn-rojo {
+    @apply inline-block cursor-pointer rounded bg-peligro px-3 py-1 text-sm text-white hover:opacity-90;
+}
+
+.btn-verde {
+    @apply inline-block cursor-pointer rounded bg-primario px-3 py-1 text-sm text-white hover:bg-primario-oscuro;
+}
+
+.enlace {
+    @apply text-secundario underline hover:text-primario;
+}
+
+.enlace-rojo {
+    @apply text-peligro underline;
+}
+
+.alerta-ok {
+    @apply mb-4 rounded border border-primario bg-primario-claro p-3 text-primario-oscuro;
+}
+
+.tabla {
+    @apply w-full border-collapse bg-white text-sm;
+}
+
+.tabla th {
+    @apply border border-secundario bg-secundario px-3 py-2 text-left text-white;
+}
+
+.tabla td {
+    @apply border border-zinc-200 px-3 py-2;
+}
+
+.tabla tr:hover td {
+    @apply bg-fondo;
 }
 
 /* \[:where(&)\]:size-4 {
