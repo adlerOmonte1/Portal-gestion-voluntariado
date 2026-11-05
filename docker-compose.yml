@@ -1,31 +1,53 @@
-version: '3.8'
 services:
   app:
-    image: php:8.4-fpm
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      args:
+        UID: 1000
+        GID: 1000
+    container_name: voluntariado_app
     volumes:
-      - .:/var/www
+      - ./:/var/www
     depends_on:
-      - db
+      mysql:
+        condition: service_healthy
 
   nginx:
-    image: nginx:alpine
+    image: nginx:1.27-alpine
+    container_name: voluntariado_nginx
     ports:
-      - "80:80"
+      - "8080:80"
     volumes:
-      - .:/var/www
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+      - ./:/var/www
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
       - app
 
-  db:
+  mysql:
     image: mysql:8.0
-    ports:
-      - "3306:3306"
+    container_name: voluntariado_mysql
     environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: laravel
+    ports:
+      - "3307:3306"
     volumes:
-      - db_data:/var/lib/mysql
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  node:
+    image: node:22-alpine
+    working_dir: /var/www
+    volumes:
+      - ./:/var/www
+    profiles: ["tools"]
 
 volumes:
-  db_data:
+  mysql_data:
