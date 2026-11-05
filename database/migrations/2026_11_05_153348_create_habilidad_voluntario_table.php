@@ -12,7 +12,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('habilidad_voluntario', function (Blueprint $table) {
-            $table->id();
             $table->foreignId('habilidad_id')->constrained('habilidades')->onDelete('cascade');
             $table->foreignId('voluntario_id')->constrained('voluntarios')->onDelete('cascade');
             $table->primary(['habilidad_id', 'voluntario_id']); // para que no repita la misma habilidad para el mismo voluntario
