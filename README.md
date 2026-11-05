@@ -2,7 +2,6 @@
 
 Sistema web donde las organizaciones publican convocatorias de voluntariado y gestionan las postulaciones, la asistencia y las constancias de participación.
 
-Curso: Lenguaje de Programación III — Universidad de Huánuco.
 
 ## Tecnologías
 

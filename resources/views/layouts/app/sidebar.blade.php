@@ -16,19 +16,51 @@
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
                 </flux:sidebar.group>
+
+                @if (auth()->user()->rol == 'administrador')
+                    <flux:sidebar.group heading="Administración" class="grid">
+                        <flux:sidebar.item icon="building-office" :href="route('admin.organizaciones.index')" :current="request()->routeIs('admin.organizaciones.*')" wire:navigate>
+                            Organizaciones
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="users" :href="route('admin.coordinadores.index')" :current="request()->routeIs('admin.coordinadores.*')" wire:navigate>
+                            Coordinadores
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endif
+
+                @if (auth()->user()->rol == 'coordinador')
+                    <flux:sidebar.group heading="Coordinación" class="grid">
+                        <flux:sidebar.item icon="megaphone" :href="route('coordinador.convocatorias.index')" :current="request()->routeIs('coordinador.convocatorias.*')" wire:navigate>
+                            Convocatorias
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="clipboard-document-list" :href="route('coordinador.postulaciones.index')" :current="request()->routeIs('coordinador.postulaciones.*')" wire:navigate>
+                            Postulaciones
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="check-circle" :href="route('coordinador.asistencias.index')" :current="request()->routeIs('coordinador.asistencias.*')" wire:navigate>
+                            Asistencia
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endif
+
+                @if (auth()->user()->rol == 'voluntario')
+                    <flux:sidebar.group heading="Voluntariado" class="grid">
+                        <flux:sidebar.item icon="user-circle" :href="route('voluntario.perfil.edit')" :current="request()->routeIs('voluntario.perfil.*')" wire:navigate>
+                            Mi perfil
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="magnifying-glass" :href="route('voluntario.convocatorias.index')" :current="request()->routeIs('voluntario.convocatorias.*')" wire:navigate>
+                            Convocatorias
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="inbox-stack" :href="route('voluntario.postulaciones.index')" :current="request()->routeIs('voluntario.postulaciones.*')" wire:navigate>
+                            Mis postulaciones
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="document-check" :href="route('voluntario.constancias.index')" :current="request()->routeIs('voluntario.constancias.*')" wire:navigate>
+                            Mis constancias
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endif
             </flux:sidebar.nav>
 
             <flux:spacer />
-
-            <flux:sidebar.nav>
-                <flux:sidebar.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
-                    {{ __('Repository') }}
-                </flux:sidebar.item>
-
-                <flux:sidebar.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
-                    {{ __('Documentation') }}
-                </flux:sidebar.item>
-            </flux:sidebar.nav>
 
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
         </flux:sidebar>
