@@ -12,7 +12,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('interes_voluntario', function (Blueprint $table) {
-            $table->id();
             $table->foreignId('interes_id')->constrained('intereses')->onDelete('cascade');
             $table->foreignId('voluntario_id')->constrained('voluntarios')->onDelete('cascade');
             $table->primary(['interes_id', 'voluntario_id']);
