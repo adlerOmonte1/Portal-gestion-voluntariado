@@ -1,32 +1,37 @@
 <?php
 
 namespace App\Http\Controllers\Voluntario;
-
 use App\Http\Controllers\Controller;
+use App\Models\Convocatoria;
+use App\Models\Organizacion;
+use App\Models\Postulacion;
+use App\Models\Voluntario;
 use Illuminate\Http\Request;
 
 class ConvocatoriaController extends Controller
 {
     public function index(Request $request)
     {
-        $convocatorias = [
-            ['id' => 1,'actividad'=> 'Campaña de donación de sangre', 'organizacion' => 'Cruz Roja Huánuco', 'fecha' => '2026-11-20', 'ubicacion' => 'Huánuco', 'habilidades' => 'Primeros auxilios', 'cupos' => 20],
-            ['id' => 2,'actividad'=> 'Limpieza del río Huallaga', 'organizacion' => 'ONG Manos Unidas', 'fecha' => '2026-11-28', 'ubicacion' => 'Huánuco', 'habilidades' => 'Logística', 'cupos' => 30],
-            ['id' => 3,'actividad'=> 'Reforzamiento escolar', 'organizacion' => 'ONG Manos Unidas', 'fecha' => '2026-12-05', 'ubicacion' => 'Amarilis', 'habilidades' => 'Enseñanza', 'cupos' => 15],
-            ['id' => 4,'actividad'=> 'Siembra de árboles', 'organizacion' => 'Fundación Amazonía Verde', 'fecha' => '2026-12-12', 'ubicacion' => 'Pillco Marca', 'habilidades' => 'Logística', 'cupos' => 25],
-        ];
+        // solo convocatorias publicadas y con plazo vigente
+        $consulta = Convocatoria::with('organizacion', 'habilidades')
+            ->where('estado', 'publicada')
+            ->whereDate('plazo_postulacion', '>=', now()->toDateString())
+            ->orderBy('fecha_actividad');
 
-        $organizaciones = ['Cruz Roja Huánuco', 'ONG Manos Unidas', 'Fundación Amazonía Verde'];
-
-        // filtros sobre el arreglo de ejemplo
-        if ($request->filled('organizacion')) {
-            $convocatorias = array_filter($convocatorias, fn ($c) => $c['organizacion'] == $request->organizacion);
+        if ($request->filled('organizacion_id')) {
+            $consulta->where('organizacion_id', $request->organizacion_id);
         }
 
         if ($request->filled('ubicacion')) {
-            $convocatorias = array_filter($convocatorias, fn ($c) => stripos($c['ubicacion'], $request->ubicacion) !== false);
+            $consulta->where('ubicacion', 'like', '%'.$request->ubicacion.'%');
         }
+        $convocatorias = $consulta->get();
 
-        return view('voluntario.convocatorias.index', compact('convocatorias', 'organizaciones'));
+        $organizaciones = Organizacion::where('activo', true)->orderBy('nombre')->get();
+        // ids de las convocatorias a las que el voluntario ya postulo
+        $voluntario = Voluntario::firstOrCreate(['user_id' => $request->user()->id]);
+        $postuladas = Postulacion::where('voluntario_id', $voluntario->id)->pluck('convocatoria_id')->toArray();
+
+        return view('voluntario.convocatorias.index', compact('convocatorias', 'organizaciones', 'postuladas'));
     }
 }
