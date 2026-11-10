@@ -9,13 +9,12 @@ use Illuminate\Http\Request;
 
 class PostulacionController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $postulaciones = [
-            ['id'=> 1,'convocatoria'=> 'Campaña de donación de sangre', 'organizacion'=> 'Cruz Roja Huánuco', 'fecha' => '2026-11-02', 'estado' => 'pendiente'],
-            ['id'=> 2,'convocatoria' => 'Reforzamiento escolar', 'organizacion'=> 'ONG Manos Unidas', 'fecha' => '2026-10-28','estado' => 'aprobada'],
-            ['id'=> 3,'convocatoria'=> 'Siembra de árboles', 'organizacion' => 'Fundación Amazonía Verde', 'fecha' => '2026-10-20', 'estado' => 'rechazada'],
-        ];
+        $voluntario = Voluntario::firstOrCreate(['user_id' => $request->user()->id]);
+        // postulaciones del voluntario con su convocatoria y organizacion
+        $postulaciones = Postulacion::with('convocatoria.organizacion')
+            ->where('voluntario_id', $voluntario->id)->orderBy('fecha_postulacion', 'desc')->get();
         return view('voluntario.postulaciones.index', compact('postulaciones'));
     }
 
