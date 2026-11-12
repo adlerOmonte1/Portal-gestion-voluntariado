@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             CatalogoSeeder::class,
             ConvocatoriaSeeder::class,
             PostulacionSeeder::class,
+            ActividadRealizadaSeeder::class,
         ]);
     }
 }

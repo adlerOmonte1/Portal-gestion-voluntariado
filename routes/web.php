@@ -2,10 +2,14 @@
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Coordinador;
+use App\Http\Controllers\VerificacionController;
 use App\Http\Controllers\Voluntario;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
+
+// verificacion publica de constancias, no necesita iniciar sesion
+Route::get('verificar', [VerificacionController::class, 'index'])->name('verificar');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
@@ -18,7 +22,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::prefix('coordinador')->name('coordinador.')->middleware('rol:coordinador')->group(function () {
         Route::resource('convocatorias', Coordinador\ConvocatoriaController::class)->only(['index', 'create', 'store', 'edit', 'update']);
         Route::patch('convocatorias/{convocatoria}/estado', [Coordinador\ConvocatoriaController::class, 'cambiarEstado'])->name('convocatorias.estado');
-        
+
         Route::resource('postulaciones', Coordinador\PostulacionController::class)->only(['index', 'update']);
         Route::resource('asistencias', Coordinador\AsistenciaController::class)->only(['index', 'store']);
     });
@@ -27,7 +31,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::singleton('perfil', Voluntario\PerfilController::class)->only(['edit', 'update']);
         Route::resource('convocatorias', Voluntario\ConvocatoriaController::class)->only(['index']);
         Route::resource('postulaciones', Voluntario\PostulacionController::class)->only(['index', 'store']);
-        Route::resource('constancias', Voluntario\ConstanciaController::class)->only(['index']);
+        Route::resource('constancias', Voluntario\ConstanciaController::class)->only(['index', 'store', 'show']);
     });
 });
 
