@@ -16,7 +16,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     Route::prefix('coordinador')->name('coordinador.')->middleware('rol:coordinador')->group(function () {
-        Route::resource('convocatorias', Coordinador\ConvocatoriaController::class)->only(['index', 'create', 'store']);
+        Route::resource('convocatorias', Coordinador\ConvocatoriaController::class)->only(['index', 'create', 'store', 'edit', 'update']);
+        Route::patch('convocatorias/{convocatoria}/estado', [Coordinador\ConvocatoriaController::class, 'cambiarEstado'])->name('convocatorias.estado');
+        
         Route::resource('postulaciones', Coordinador\PostulacionController::class)->only(['index', 'update']);
         Route::resource('asistencias', Coordinador\AsistenciaController::class)->only(['index', 'store']);
     });
