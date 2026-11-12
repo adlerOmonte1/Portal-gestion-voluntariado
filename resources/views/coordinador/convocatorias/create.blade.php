@@ -48,11 +48,19 @@
             <span class="etiqueta">Habilidades requeridas</span>
             @foreach ($habilidades as $hab)
                 <label class="mr-4 inline-flex items-center gap-1 text-sm">
-                    <input type="checkbox" name="habilidades[]" value="{{ $hab }}" @checked(in_array($hab, old('habilidades', [])))>
-                    {{ $hab }}
+                    <input type="checkbox" name="habilidades[]" value="{{ $hab->id }}" @checked(in_array($hab->id, old('habilidades', [])))>
+                    {{ $hab->nombre }}
                 </label>
             @endforeach
-            @error('habilidades') <p class="error">{{ $message }}</p> @enderror
+            @error('habilidades.*') <p class="error">{{ $message }}</p> @enderror
+        </div>
+        <div>
+            <label for="estado" class="etiqueta">Guardar como</label>
+            <select id="estado" name="estado" class="campo">
+                <option value="borrador" @selected(old('estado') == 'borrador')>Borrador (no la ven los voluntarios)</option>
+                <option value="publicada" @selected(old('estado') == 'publicada')>Publicada</option>
+            </select>
+            @error('estado') <p class="error">{{ $message }}</p> @enderror
         </div>
 
         <button type="submit" class="btn">Guardar</button>
