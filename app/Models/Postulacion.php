@@ -18,4 +18,8 @@ class Postulacion extends Model
     {
         return $this->belongsTo(Convocatoria::class);
     }
+    public function asistencia()
+    {
+        return $this->hasOne(Asistencia::class);
+    }
 }
