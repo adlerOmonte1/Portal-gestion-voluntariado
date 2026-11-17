@@ -25,6 +25,15 @@
                         <flux:sidebar.item icon="users" :href="route('admin.coordinadores.index')" :current="request()->routeIs('admin.coordinadores.*')" wire:navigate>
                             Coordinadores
                         </flux:sidebar.item>
+                        <flux:sidebar.item icon="user-group" :href="route('admin.voluntarios.index')" :current="request()->routeIs('admin.voluntarios.*')" wire:navigate>
+                            Voluntarios
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="wrench-screwdriver" :href="route('admin.habilidades.index')" :current="request()->routeIs('admin.habilidades.*')" wire:navigate>
+                            Habilidades
+                        </flux:sidebar.item>
+                        <flux:sidebar.item icon="heart" :href="route('admin.intereses.index')" :current="request()->routeIs('admin.intereses.*')" wire:navigate>
+                            Intereses
+                        </flux:sidebar.item>
                     </flux:sidebar.group>
                 @endif
 

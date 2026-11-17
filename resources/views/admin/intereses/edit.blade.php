@@ -1,0 +1,15 @@
+<x-layouts::app title="Editar interés">
+    <form method="POST" action="{{ route('admin.intereses.update', $interes->id) }}" class="max-w-xl space-y-4">
+        @csrf
+        @method('PUT')
+
+        <div>
+            <label for="nombre" class="etiqueta">Nombre</label>
+            <input type="text" id="nombre" name="nombre" value="{{ old('nombre', $interes->nombre) }}" class="campo">
+            @error('nombre') <p class="error">{{ $message }}</p> @enderror
+        </div>
+
+        <button type="submit" class="btn">Guardar cambios</button>
+        <a href="{{ route('admin.intereses.index') }}" class="ml-2 enlace">Volver</a>
+    </form>
+</x-layouts::app>

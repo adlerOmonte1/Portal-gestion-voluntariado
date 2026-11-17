@@ -41,7 +41,9 @@
         @forelse ($postulaciones as $post)
             <tr>
                 <td>{{ $loop->iteration }}</td>
-                <td>{{ $post->voluntario->user->name }}</td>
+                <td>
+                    <a href="{{ route('coordinador.postulaciones.show', $post->id) }}" class="enlace">{{ $post->voluntario->user->name }}</a>
+                </td>
                 <td>{{ $post->voluntario->user->email }}</td>
                 <td>{{ $post->voluntario->telefono }}</td>
                 <td>{{ $post->voluntario->habilidades->pluck('nombre')->join(', ') }}</td>
@@ -49,7 +51,7 @@
                 <td>{{ $post->fecha_postulacion->format('d/m/Y H:i') }}</td>
                 <td>{{ ucfirst($post->estado) }}</td>
                 <td>
-                    @if ($post->estado == 'pendiente')
+                    @if ($post->estado == 'pendiente' && $post->convocatoria->estado == 'publicada')
                         <form method="POST" action="{{ route('coordinador.postulaciones.update', $post->id) }}" class="inline">
                             @csrf
                             @method('PUT')

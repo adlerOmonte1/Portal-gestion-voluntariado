@@ -25,7 +25,9 @@
                 <td>{{ $conv->fecha_actividad->format('d/m/Y H:i') }}</td>
                 <td>{{ $conv->ubicacion }}</td>
                 <td>{{ $conv->cupos }}</td>
-                <td>{{ $conv->postulaciones_count }}</td>
+                <td>
+                    <a href="{{ route('coordinador.postulaciones.index', ['convocatoria_id' => $conv->id]) }}" class="enlace">{{ $conv->postulaciones_count }}</a>
+                </td>
                 <td>{{ $conv->plazo_postulacion->format('d/m/Y') }}</td>
                 <td>{{ ucfirst($conv->estado) }}</td>
                 <td>

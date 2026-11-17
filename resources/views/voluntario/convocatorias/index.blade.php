@@ -34,7 +34,9 @@
         </tr>
         @forelse ($convocatorias as $conv)
             <tr>
-                <td>{{ $conv->actividad }}</td>
+                <td>
+                    <a href="{{ route('voluntario.convocatorias.show', $conv) }}" class="enlace">{{ $conv->actividad }}</a>
+                </td>
                 <td>{{ $conv->organizacion->nombre }}</td>
                 <td>{{ $conv->fecha_actividad->format('d/m/Y H:i') }}</td>
                 <td>{{ $conv->ubicacion }}</td>
@@ -45,11 +47,7 @@
                     @if (in_array($conv->id, $postuladas))
                         <span class="text-sm font-bold text-primario">Ya postulaste</span>
                     @else
-                        <form method="POST" action="{{ route('voluntario.postulaciones.store') }}">
-                            @csrf
-                            <input type="hidden" name="convocatoria_id" value="{{ $conv->id }}">
-                            <button type="submit" class="btn-verde">Postular</button>
-                        </form>
+                        <a href="{{ route('voluntario.convocatorias.show', $conv) }}" class="btn-verde">Ver y postular</a>
                     @endif
                 </td>
             </tr>
