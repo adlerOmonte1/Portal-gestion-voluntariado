@@ -29,8 +29,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::prefix('voluntario')->name('voluntario.')->middleware('rol:voluntario')->group(function () {
         Route::singleton('perfil', Voluntario\PerfilController::class)->only(['edit', 'update']);
-        Route::resource('convocatorias', Voluntario\ConvocatoriaController::class)->only(['index']);
-        Route::resource('postulaciones', Voluntario\PostulacionController::class)->only(['index', 'store']);
+        Route::resource('convocatorias', Voluntario\ConvocatoriaController::class)->only(['index', 'show']);
+        Route::resource('postulaciones', Voluntario\PostulacionController::class)->only(['index', 'store', 'destroy']);
         Route::resource('constancias', Voluntario\ConstanciaController::class)->only(['index', 'store', 'show']);
     });
 });
