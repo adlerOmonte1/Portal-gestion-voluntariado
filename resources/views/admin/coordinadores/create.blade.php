@@ -30,7 +30,7 @@
             <select id="organizacion_id" name="organizacion_id" class="campo">
                 <option value="">-- Seleccione --</option>
                 @foreach ($organizaciones as $org)
-                    <option value="{{ $org['id'] }}" @selected(old('organizacion_id') == $org['id'])>{{ $org['nombre'] }}</option>
+                    <option value="{{ $org->id }}" @selected(old('organizacion_id') == $org->id)>{{ $org->nombre }}</option>
                 @endforeach
             </select>
             @error('organizacion_id') <p class="error">{{ $message }}</p> @enderror
