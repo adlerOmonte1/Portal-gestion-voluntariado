@@ -61,6 +61,11 @@ return [
         'perfil_requerido' => 'perfil requerido',
         'estado' => 'estado',
         'habilidades.*' => 'habilidades',
+        'nombre' => 'nombre',
+        'ruc' => 'RUC',
+        'correo_contacto' => 'correo de contacto',
+        'organizacion_id' => 'organizacion',
+        'cargo' => 'cargo',
         'intereses.*' => 'intereses',
     ],
 ];
