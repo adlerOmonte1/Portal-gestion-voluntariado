@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers\Coordinador;
 
-use App\Http\Controllers\Controller;
 use App\Models\Convocatoria;
 use App\Models\Habilidad;
 use Illuminate\Http\Request;
 
-class ConvocatoriaController extends Controller
+class ConvocatoriaController extends BaseCoordinadorController
 {
     public function index(Request $request)
     {
@@ -146,25 +145,5 @@ class ConvocatoriaController extends Controller
 
         return redirect()->route('coordinador.convocatorias.index')
             ->with('ok', 'La convocatoria "'.$convocatoria->actividad.'" ahora esta '.$request->estado.'.');
-    }
-
-    // devuelve el coordinador del usuario o corta con 403 si no tiene organizacion
-    private function coordinadorActual(Request $request)
-    {
-        $coordinador = $request->user()->coordinador;
-
-        if (! $coordinador) {
-            abort(403, 'Tu usuario no esta asignado a una organizacion.');
-        }
-
-        return $coordinador;
-    }
-
-    // evita que un coordinador modifique convocatorias de otra organizacion
-    private function verificarOrganizacion($coordinador, $convocatoria)
-    {
-        if ($convocatoria->organizacion_id != $coordinador->organizacion_id) {
-            abort(403, 'Esta convocatoria no pertenece a tu organizacion.');
-        }
     }
 }

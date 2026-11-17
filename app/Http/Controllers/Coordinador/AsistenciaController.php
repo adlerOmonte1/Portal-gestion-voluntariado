@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers\Coordinador;
 
-use App\Http\Controllers\Controller;
 use App\Models\Asistencia;
 use App\Models\Convocatoria;
 use App\Models\Postulacion;
 use Illuminate\Http\Request;
 
-class AsistenciaController extends Controller
+class AsistenciaController extends BaseCoordinadorController
 {
     public function index(Request $request)
     {
@@ -61,9 +60,7 @@ class AsistenciaController extends Controller
 
         $convocatoria = Convocatoria::find($request->convocatoria_id);
 
-        if ($convocatoria->organizacion_id != $coordinador->organizacion_id) {
-            abort(403, 'Esta convocatoria no pertenece a tu organizacion.');
-        }
+        $this->verificarOrganizacion($coordinador, $convocatoria);
 
         if ($convocatoria->estado != 'publicada' && $convocatoria->estado != 'finalizada') {
             return back()->withErrors(['convocatoria_id' => 'No se puede registrar asistencia de una convocatoria en '.$convocatoria->estado.'.']);
@@ -101,17 +98,5 @@ class AsistenciaController extends Controller
 
         return redirect()->route('coordinador.asistencias.index', ['convocatoria_id' => $convocatoria->id])
             ->with('ok', 'Asistencia guardada: '.$total.' de '.$postulaciones->count().' voluntarios asistieron.');
-    }
-
-    // devuelve el coordinador del usuario o corta con 403 si no tiene organizacion
-    private function coordinadorActual(Request $request)
-    {
-        $coordinador = $request->user()->coordinador;
-
-        if (! $coordinador) {
-            abort(403, 'Tu usuario no esta asignado a una organizacion.');
-        }
-
-        return $coordinador;
     }
 }
