@@ -16,6 +16,15 @@ return [
     'in' => 'El valor elegido en :attribute no es valido.',
     'unique' => 'El :attribute ya esta registrado.',
     'confirmed' => 'La confirmacion de :attribute no coincide.',
+    'current_password' => 'La contrasena actual no es correcta.',
+    'lowercase' => 'El campo :attribute debe estar en minusculas.',
+    'password' => [
+        'letters' => 'La :attribute debe tener al menos una letra.',
+        'mixed' => 'La :attribute debe tener al menos una mayuscula y una minuscula.',
+        'numbers' => 'La :attribute debe tener al menos un numero.',
+        'symbols' => 'La :attribute debe tener al menos un simbolo.',
+        'uncompromised' => 'Esa :attribute aparece en filtraciones de datos. Elige otra.',
+    ],
 
     'max' => [
         'string' => 'El campo :attribute no debe superar :max caracteres.',
