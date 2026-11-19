@@ -2,26 +2,23 @@
 
 Sistema web donde las organizaciones publican convocatorias de voluntariado y gestionan las postulaciones, la asistencia y las constancias de participación.
 
-
 ## Tecnologías
 
-- Laravel 13 (PHP 8.3 o superior)
-- Starter Kit de Livewire (Livewire 4, Flux y Fortify) para la autenticación
+- Laravel 13 (PHP 8.4)
+- Livewire, Flux y Fortify para el inicio de sesión
 - MySQL 8
 - Tailwind CSS y Vite
 
 ## Tipos de usuario
 
-| Rol | Descripción |
+| Rol | Qué puede hacer |
 | --- | --- |
-| Administrador | Registra organizaciones y coordinadores. |
-| Coordinador | Publica convocatorias, aprueba postulaciones y registra la asistencia. |
-| Voluntario | Se registra, completa su perfil y postula a convocatorias. |
-| Invitado | Solo ve la página de bienvenida, el login y el registro. |
+| Administrador | Registra organizaciones y coordinadores, y administra las habilidades e intereses. |
+| Coordinador | Publica convocatorias, evalúa postulaciones y registra la asistencia. |
+| Voluntario | Completa su perfil, postula a convocatorias y genera sus constancias. |
+| Invitado | Ve la página de inicio y puede verificar una constancia con su código. |
 
 ## Instalación con Docker
-
-El proyecto usa tres contenedores: `app` (PHP 8.4), `nginx` y `mysql` (MySQL 8). Además tiene un contenedor `node` para compilar los estilos.
 
 1. Copiar el archivo de entorno:
 
@@ -35,46 +32,60 @@ El proyecto usa tres contenedores: `app` (PHP 8.4), `nginx` y `mysql` (MySQL 8).
    docker compose up -d --build
    ```
 
-3. Instalar las dependencias de PHP y generar la clave:
+3. Instalar las dependencias y generar la clave:
 
    ```bash
    docker compose exec app composer install
    docker compose exec app php artisan key:generate
    ```
 
-4. Ejecutar las migraciones con los usuarios de prueba:
+4. Crear las tablas con los datos de prueba:
 
    ```bash
    docker compose exec app php artisan migrate --seed
    ```
 
-5. Instalar las dependencias de Node y compilar los estilos:
+5. Compilar los estilos:
 
    ```bash
    docker compose run --rm node sh -c "npm install && npm run build"
    ```
 
-6. Abrir el sistema en <http://localhost:8080>.
+6. Abrir <http://localhost:8080>
 
-### Comandos útiles
+## Instalación con Laragon
+
+1. Clonar el proyecto dentro de `C:\laragon\www`.
+2. Copiar `.env.example` a `.env` y cambiar `DB_HOST=127.0.0.1`, `DB_USERNAME=root` y `DB_PASSWORD=` (vacío).
+3. Crear la base de datos `portal_voluntariado`.
+4. Ejecutar `composer install`, `php artisan key:generate` y `php artisan migrate --seed`.
+5. Ejecutar `npm install` y `npm run build`.
+6. Ejecutar `php artisan serve` y abrir <http://127.0.0.1:8000>
+
+## Usuarios de prueba
+
+Todos tienen la contraseña `password`.
+
+| Rol | Correo |
+| --- | --- |
+| Administrador | admin@voluntariado.test |
+| Coordinador de Cruz Roja Huanuco | coordinador@voluntariado.test |
+| Coordinador de ONG Manos Unidas | coordinador2@voluntariado.test |
+| Voluntario | voluntario@voluntariado.test |
+| Otros voluntarios | ana@voluntariado.test, luis@voluntariado.test, rosa@voluntariado.test |
+
+Los usuarios que se registran desde el formulario quedan con el rol de voluntario.
+
+## Comandos útiles
 
 | Acción | Comando |
 | --- | --- |
-| Reiniciar la base de datos con los datos de prueba | `docker compose exec app php artisan migrate:fresh --seed` |
+| Reiniciar la base de datos | `docker compose exec app php artisan migrate:fresh --seed` |
 | Ejecutar las pruebas | `docker compose exec app php artisan test` |
-| Limpiar la caché de Laravel | `docker compose exec app php artisan optimize:clear` |
+| Limpiar la caché | `docker compose exec app php artisan optimize:clear` |
 | Detener los contenedores | `docker compose down` |
 
-MySQL también queda disponible desde el equipo en el puerto `3307` (usuario `voluntariado`, contraseña `secret`).
+## Documentación
 
-## Credenciales de prueba
-
-Usuarios creados por `database/seeders/UserSeeder.php`. Son solo datos de prueba.
-
-| Rol | Correo | Contraseña |
-| --- | --- | --- |
-| Administrador | admin@voluntariado.test | password |
-| Coordinador | coordinador@voluntariado.test | password |
-| Voluntario | voluntario@voluntariado.test | password |
-
-Los usuarios que se registran desde el formulario de registro reciben el rol **voluntario**.
+- `docs/bitacora/bitacora.md`: bitácora y control de versiones por hito.
+- `docs/hito2/` y `docs/hito3/`: avance, casos de prueba, errores corregidos, plan y capturas de cada hito.

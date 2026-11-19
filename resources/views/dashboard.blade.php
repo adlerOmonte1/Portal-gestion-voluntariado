@@ -1,18 +1,24 @@
-<x-layouts::app :title="__('Dashboard')">
-    <div class="flex h-full w-full flex-1 flex-col gap-4 rounded-xl">
-        <div class="grid auto-rows-min gap-4 md:grid-cols-3">
-            <div class="relative aspect-video overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-            </div>
-            <div class="relative aspect-video overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-            </div>
-            <div class="relative aspect-video overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-                <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
-            </div>
+<x-layouts::app title="Inicio">
+    <div class="space-y-6">
+        <p>Hola, <strong>{{ $usuario->name }}</strong>. Este es el resumen de tu cuenta de {{ $usuario->rol }}.</p>
+
+        @if ($aviso)
+            <p class="error">{{ $aviso }}</p>
+        @endif
+
+        <div class="grid gap-4 md:grid-cols-3">
+            @foreach ($tarjetas as $texto => $valor)
+                <div class="rounded-xl border border-zinc-200 bg-white p-4">
+                    <p class="text-sm text-zinc-500">{{ $texto }}</p>
+                    <p class="text-2xl font-bold text-secundario">{{ $valor }}</p>
+                </div>
+            @endforeach
         </div>
-        <div class="relative h-full flex-1 overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-700">
-            <x-placeholder-pattern class="absolute inset-0 size-full stroke-gray-900/20 dark:stroke-neutral-100/20" />
+
+        <div class="flex flex-wrap items-center gap-4">
+            @foreach ($accesos as $texto => $enlace)
+                <a href="{{ $enlace }}" class="btn">{{ $texto }}</a>
+            @endforeach
         </div>
     </div>
 </x-layouts::app>

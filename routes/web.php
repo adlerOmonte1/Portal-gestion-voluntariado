@@ -4,12 +4,16 @@ use App\Http\Controllers\Coordinador;
 use App\Http\Controllers\VerificacionController;
 use App\Http\Controllers\Voluntario;
 use Illuminate\Support\Facades\Route;
-Route::view('/', 'welcome')->name('home');
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\InicioController;
+
+Route::get('/', [InicioController::class, 'index'])->name('home');
+
 // verificacion publica de constancias, no necesita iniciar sesion
 Route::get('verificar', [VerificacionController::class, 'index'])->name('verificar');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+    Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::prefix('admin')->name('admin.')->middleware('rol:administrador')->group(function () {
         Route::resource('organizaciones', Admin\OrganizacionController::class)->only(['index', 'create', 'store', 'edit', 'update']);
